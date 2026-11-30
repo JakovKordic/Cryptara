@@ -63,12 +63,12 @@ src/cryptara/
 
 ## Provedeno testiranje (primjeri)
 
-Testirao sam na datoteci `primjeri/1.txt` koja sadrži `1234567890` (bez novog retka). Sve rezultate sam spremio u istu mapu `primjeri/`, a ključeve u `primjeri/keys/`. Redoslijed:
+Testirao sam na datoteci `primjeri/1.txt` koja sadrži `1234567890` (bez novog retka). Rezultate sam spremio u mapu `primjeri/`, a ključeve u zadanu mapu `keys/` u korijenu projekta. Redoslijed:
 
 | # | Kartica | Radnja | Rezultat |
 |---|---|---|---|
-| 1 | Keys | *Output folder* `primjeri/keys`, Generate keys | nastale tri datoteke ključeva |
-| 2 | Symmetric | *Keys folder* `primjeri/keys`, ulaz `primjeri/1.txt`, Encrypt | `1.txt.aes` (38 B) |
+| 1 | Keys | *Output folder* `keys` (zadano), Generate keys | nastale tri datoteke ključeva |
+| 2 | Symmetric | *Keys folder* `keys` (zadano), ulaz `primjeri/1.txt`, Encrypt | `1.txt.aes` (38 B) |
 | 3 | Symmetric | ulaz `1.txt.aes`, Decrypt | `decrypted_1.txt` s `1234567890` |
 | 4 | Asymmetric | RSA-OAEP, ulaz `1.txt`, Encrypt | `1.txt.rsa` (426 B) |
 | 5 | Asymmetric | RSA-OAEP, ulaz `1.txt.rsa`, Decrypt | `decrypted_1.txt` s `1234567890` |
@@ -87,9 +87,9 @@ Detekcija promjene:
 | 13 | Signature Verify za `1_izmijenjen.txt` s datotekom potpisa `1.txt.rsa.sig`, pa s `1.txt.mldsa.sig` | `NOT VALID` |
 | 14 | Kopija potpisa s promijenjenim jednim znakom: `primjeri/1_potpis_izmijenjen.rsa.sig`. Signature Verify za `1.txt` s tom datotekom potpisa | `NOT VALID` |
 
-Datoteke iz tablica nalaze se u mapi `primjeri/`, pa se dekriptiranje i provjera mogu ponoviti bez ponovnog kriptiranja: u svim karticama treba postaviti *Keys folder* na `primjeri/keys`.
+Datoteke iz tablica nalaze se u mapi `primjeri/`, pa se dekriptiranje i provjera mogu ponoviti bez ponovnog kriptiranja. Dovoljno je odabrati ulaznu datoteku iz `primjeri/`, a *Keys folder* ostaje zadani `keys`.
 
-**Vlastita datoteka.** Isto se može isprobati s bilo kojom drugom datotekom: odaberite je u polju *Input file*, a za ključeve ili ponovno generirajte u `keys/` (kartica Keys, zadana mapa) ili koristite `primjeri/keys`. Izlazne datoteke nastaju pokraj odabrane datoteke. Ključevi u `primjeri/keys` služe samo za primjere.
+**Vlastita datoteka.** Isto se može isprobati s bilo kojom drugom datotekom: odaberite je u polju *Input file*, a ključevi iz mape `keys/` rade bez ikakve promjene. Izlazne datoteke nastaju pokraj odabrane datoteke. Ako se ključevi ponovno generiraju u `keys/`, datoteke iz `primjeri/` više se ne mogu dekriptirati ni provjeriti, pa je za to bolje odabrati drugu mapu u polju *Output folder*. Ključevi u `keys/` generirani su za ovo testiranje i ne koriste se ni za što drugo.
 
 ## Napomene
 
